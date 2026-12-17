@@ -1,17 +1,10 @@
-/**
- * Central place for public site facts.
- *
- * TODO: set NEXT_PUBLIC_SITE_URL to the production domain (e.g. https://aks.example.com)
- * so canonical / Open Graph URLs are correct. Until then metadata falls back to the
- * placeholder below — update it before launch.
- */
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://aks.miyal.app";
 
 export const SITE_NAME = "Aks";
 export const SITE_TAGLINE = "Understand Yourself.";
 export const SITE_DESCRIPTION =
-  "Aks is a personal companion that helps you talk through what's happening in your life, reflect on your thoughts, and understand yourself a little better.";
+  "Aks is a self-reflection app for Android. Talk or type about your day, track mood and energy, and try small habit changes based on patterns in your own entries.";
 
 /**
  * Android availability.
@@ -30,10 +23,9 @@ export const PRIVACY_EMAIL = "harshsc291@gmail.com";
 export const CONTACT_EMAIL = "harshsc291@gmail.com";
 
 export const NAV_LINKS = [
-  { label: "Product", href: "#product" },
-  { label: "How it works", href: "#how" },
-  { label: "Context", href: "#context" },
-  { label: "About", href: "#about" },
+  { label: "How it works", href: "/#how" },
+  { label: "Inside Aks", href: "/#product" },
+  { label: "FAQ", href: "/#faq" },
 ] as const;
 
 /**
@@ -43,40 +35,28 @@ export const NAV_LINKS = [
  */
 export const FAQ_ITEMS = [
   {
-    q: "What is Aks?",
-    a: "Aks is a personal companion that helps you talk through what's happening in your life, reflect on your thoughts, and understand yourself a little better. It is developed by Harsh Kumar Singh at Miyal.",
+    q: "What can I talk about in Aks?",
+    a: "Start with something you noticed today. Maybe you felt more focused after a walk, or a meeting left you drained. Type a note, talk to Mirror, or check in with your mood.",
   },
   {
-    q: "What does Aks do?",
-    a: "Aks gives you a place to start conversations about what's on your mind, through its Mirror experience. It can use context from services you connect — like your calendar, tasks, or inbox — so you don't have to explain everything from scratch.",
+    q: "How does Aks spot a pattern?",
+    a: "Aks looks for things that come up together across your reflections. You can read the entries behind a suggestion and decide if it fits. A link between two things doesn’t prove one caused the other.",
   },
   {
-    q: "What is Mirror?",
-    a: "Mirror is the central Aks experience. You type or speak naturally about what's on your mind, review what you said, send it, and continue the conversation with Aks.",
+    q: "Do I need to connect my calendar?",
+    a: "No. Your own reflections are enough to get started. If you’d like to add context, you can connect services like Google Calendar or Todoist and disconnect them later.",
   },
   {
-    q: "How does Aks work?",
-    a: "In three steps: tell Aks what's on your mind, connect the services already part of your day for context, and use the conversation to reflect and figure out what matters next.",
+    q: "What does Aks cost?",
+    a: "Aks offers in-app subscriptions on Android. Google Play shows the price in your region, how often you’ll be billed, and any available trial before you confirm.",
   },
   {
-    q: "Which services can Aks connect to?",
-    a: "Google Calendar, Google Tasks, Gmail, Todoist, GitHub, Slack, and Notion. Every connection is optional and can be removed at any time.",
+    q: "What if I paid but still see the paywall?",
+    a: "Sign in to the same Aks and Google Play accounts you used to subscribe. In Aks, open Settings, then Subscription, and tap Restore purchases. If your plan still doesn’t appear, contact us before buying again.",
   },
   {
-    q: "Is Aks available on Android?",
-    a: "Yes. Aks is available now on Android (package com.miyal.aks) on Google Play.",
-  },
-  {
-    q: "Is Aks available on iOS?",
-    a: "Not yet. The iPhone app is coming soon — Android is the way to try Aks today.",
-  },
-  {
-    q: "Who built Aks?",
-    a: "Aks is developed by Harsh Kumar Singh (ryoharsh) at Miyal. Portfolio: https://ryoharsh.vercel.app.",
-  },
-  {
-    q: "How do I delete my Aks account?",
-    a: "You can request deletion of your Aks account and associated data at any time. See the Delete your account page for how.",
+    q: "How do I cancel a subscription?",
+    a: "Open Google Play, tap your profile picture, then Payments & subscriptions and Subscriptions. Choose Aks and tap Cancel subscription. Deleting the app or your account won’t cancel billing.",
   },
 ] as const;
 

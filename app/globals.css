@@ -73,8 +73,8 @@
 }
 
 :root {
-  --background: #fafaf8;
-  --foreground: #171717;
+  --background: #060608;
+  --foreground: #faf9fb;
   --muted: #6b6b6b;
   --faint: #9a9a96;
   --border: #e8e8e5;
@@ -129,7 +129,7 @@ body {
 }
 
 ::selection {
-  background: #171717;
+  background: #723958;
   color: #fafaf8;
 }
 

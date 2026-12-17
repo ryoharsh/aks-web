@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Logo({ sub = true }: { sub?: boolean }) {
   return (
-    <a href="#top" className="flex items-center gap-2.5" aria-label="Aks — back to top">
+    <a href="/#top" className="flex items-center gap-2.5" aria-label="Aks — back to top">
       <Image
         src="/favicon.png"
         alt=""

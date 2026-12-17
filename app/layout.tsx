@@ -1,6 +1,7 @@
+import "@fontsource-variable/instrument-sans/index.css";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import Loader from "./components/loader";
+
 import {
   DEVELOPER_NAME,
   DEVELOPER_PORTFOLIO,
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FAFAF8",
+  themeColor: "#060608",
   width: "device-width",
   initialScale: 1,
 };
@@ -52,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="flex min-h-full flex-col">
-        <Loader />
+
         {children}
       </body>
     </html>

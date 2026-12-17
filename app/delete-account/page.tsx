@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Navbar from "../components/navbar";
-import Logo from "../components/logo";
-import { Reveal } from "../components/anim";
-import { PRIVACY_EMAIL, STUDIO_NAME } from "../lib/site";
+import DocumentShell from "../components/document-shell";
+import { PRIVACY_EMAIL } from "../lib/site";
 
 export const metadata: Metadata = {
   title: "Delete account — Aks",
@@ -10,8 +8,6 @@ export const metadata: Metadata = {
     "How to request deletion of your Aks account and data.",
   alternates: { canonical: "/delete-account" },
 };
-
-const container = "mx-auto w-full max-w-[1200px] px-5 md:px-8";
 
 const steps = [
   {
@@ -33,27 +29,24 @@ const steps = [
 
 export default function DeleteAccountPage() {
   return (
-    <div className="min-h-screen bg-[#FAFAF8] text-[#171717]">
-      <Navbar />
-      <main className={`${container} max-w-[720px] py-14 md:py-20`}>
-        <Reveal>
-          <h1 className="text-[34px] leading-[1.1] font-medium tracking-[-0.025em] md:text-[44px]">
+    <DocumentShell route="delete-account">
+          <h1>
             Delete your account
           </h1>
-          <p className="mt-4 text-[16px] leading-[1.7] text-[#6B6B6B]">
+          <p className="mt-4 text-[16px] leading-[1.7] text-[#b8b6c0]">
             If you want to leave Aks, you can have your account and its data
             deleted. Here&apos;s how it works.
           </p>
 
-          <ol className="mt-10 border-t border-[#E8E8E5]">
+          <ol className="mt-10 border-t border-white/15">
             {steps.map((s) => (
-              <li key={s.n} className="flex gap-4 border-b border-[#E8E8E5] py-5">
-                <span className="w-8 shrink-0 font-mono text-[13px] text-[#9a9a96]">
+              <li key={s.n} className="flex gap-4 border-b border-white/15 py-5">
+                <span className="w-8 shrink-0 font-mono text-[13px] text-[#ffac94]">
                   {s.n}
                 </span>
                 <div>
-                  <p className="text-[15.5px] font-medium text-[#171717]">{s.t}</p>
-                  <p className="mt-1 text-[14.5px] leading-[1.65] text-[#6B6B6B]">
+                  <p className="text-[15.5px] font-medium text-[#faf9fb]">{s.t}</p>
+                  <p className="mt-1 text-[14.5px] leading-[1.65] text-[#b8b6c0]">
                     {s.d}
                   </p>
                 </div>
@@ -61,15 +54,15 @@ export default function DeleteAccountPage() {
             ))}
           </ol>
 
-          <div className="mt-8 rounded-[10px] border border-[#E8E8E5] bg-white p-5">
-            <p className="text-[15px] font-medium text-[#171717]">
+          <div className="mt-8 rounded-3xl border border-white/15 bg-white/5 p-6">
+            <p className="text-[15px] font-medium text-[#faf9fb]">
               Request deletion
             </p>
-            <p className="mt-1.5 text-[14.5px] leading-[1.65] text-[#6B6B6B]">
+            <p className="mt-1.5 text-[14.5px] leading-[1.65] text-[#b8b6c0]">
               Write to{" "}
               <a
                 href={`mailto:${PRIVACY_EMAIL}`}
-                className="font-medium break-all text-[#171717] underline underline-offset-4"
+                className="font-medium break-all text-[#faf9fb] underline underline-offset-4"
               >
                 {PRIVACY_EMAIL}
               </a>{" "}
@@ -79,9 +72,9 @@ export default function DeleteAccountPage() {
             </p>
           </div>
 
-          <div className="mt-10 space-y-8 text-[15.5px] leading-[1.7] text-[#444443]">
+          <div className="mt-10 space-y-8 text-[15.5px] leading-[1.7] text-[#ccc9d3]">
             <section>
-              <h2 className="text-[19px] font-medium text-[#171717]">
+              <h2>
                 What gets deleted
               </h2>
               <p className="mt-2">
@@ -91,7 +84,7 @@ export default function DeleteAccountPage() {
               </p>
             </section>
             <section>
-              <h2 className="text-[19px] font-medium text-[#171717]">
+              <h2>
                 What may be kept
               </h2>
               <p className="mt-2">
@@ -101,14 +94,6 @@ export default function DeleteAccountPage() {
               </p>
             </section>
           </div>
-        </Reveal>
-      </main>
-      <footer className="border-t border-[#E8E8E5]">
-        <div className={`${container} flex flex-col gap-2 py-8 sm:flex-row sm:items-center sm:justify-between`}>
-          <Logo sub={false} />
-          <p className="text-[13px] text-[#9a9a96]">© 2026 {STUDIO_NAME}</p>
-        </div>
-      </footer>
-    </div>
+      </DocumentShell>
   );
 }

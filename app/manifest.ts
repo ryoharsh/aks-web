@@ -1,3 +1,4 @@
+export const dynamic = "force-static";
 import type { MetadataRoute } from "next";
 import { SITE_DESCRIPTION } from "./lib/site";
 
@@ -8,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE_DESCRIPTION,
     start_url: "/",
     display: "standalone",
-    background_color: "#FAFAF8",
-    theme_color: "#FAFAF8",
+    background_color: "#060608",
+    theme_color: "#060608",
     icons: [
       {
         src: "/favicon.png",

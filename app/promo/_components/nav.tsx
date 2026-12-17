@@ -1,5 +1,7 @@
 "use client";
 
+import { Brand } from "../../components/identity";
+import "../../home.css";
 import Link from "next/link";
 import styles from "../promo.module.css";
 
@@ -15,16 +17,7 @@ export default function FloatingNav() {
         className={`${styles.nav} mx-auto flex w-full items-center justify-between px-[var(--gutter)] py-4 md:py-5`}
       >
         {/* Brand */}
-        <Link
-          href="/promo"
-          aria-label="Aks.ai promo — back to start"
-          className="group flex items-center gap-2 text-[15.5px] font-medium tracking-[-0.02em] text-[#131312] transition-opacity duration-200 hover:opacity-65"
-        >
-          <span className="relative">
-            Aks.ai
-            <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-[#131312] transition-all duration-300 group-hover:w-full" />
-          </span>
-        </Link>
+        <Brand href="/" />
 
         {/* Navigation */}
         <div className="flex items-center gap-5 sm:gap-7">
@@ -48,15 +41,15 @@ export default function FloatingNav() {
               group relative
               inline-flex h-9 items-center
               gap-2 rounded-full
-              bg-[#131312]
+              bg-white
               px-4
               text-[12.5px] font-medium
               tracking-[-0.01em]
-              text-white
+              text-[#060608]
               shadow-[0_4px_18px_rgba(0,0,0,0.08)]
               transition-all duration-300
               hover:-translate-y-0.5
-              hover:bg-[#242423]
+              hover:bg-[#ffac94]
               hover:shadow-[0_7px_24px_rgba(0,0,0,0.12)]
               active:translate-y-0
               sm:h-10

@@ -1,0 +1,94 @@
+.aks.document {
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 55% 500px at 0 0, #401e214d, transparent),
+    radial-gradient(ellipse 50% 640px at right top, #311a46aa, transparent),
+    #060608;
+}
+.document > .filaments {
+  position: absolute;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  height: 380px;
+  opacity: 0.5;
+  mask-image: linear-gradient(to right, black, transparent 24% 76%, black);
+  pointer-events: none;
+  z-index: -1;
+}
+.document > header,
+.document > footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 var(--g);
+  padding: 30px 0;
+  color: var(--soft);
+}
+.document .signature {
+  color: white;
+}
+.document > footer {
+  border-top: 1px solid var(--line);
+}
+.document main {
+  width: min(88%, 710px);
+  margin: clamp(42px, 7vw, 110px) auto 100px;
+}
+.document nav {
+  display: flex;
+  gap: clamp(14px, 4vw, 32px);
+  color: var(--soft);
+  font-size: clamp(14px, 3vw, 16px);
+  margin-bottom: 38px;
+  border-bottom: 1px solid var(--line);
+}
+.document nav a {
+  padding: 12px 0;
+}
+.document nav [aria-current] {
+  color: #ffb499;
+  box-shadow: 0 1px #ffb499;
+}
+.document h1 {
+  font-size: clamp(44px, 8vw, 84px);
+  background: var(--glow);
+  background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
+}
+.document h2 {
+  font-size: clamp(23px, 4vw, 30px);
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+.document article {
+  font-weight: 450;
+  overflow-wrap: anywhere;
+}
+.document article a,
+.document a:hover,
+.document li::marker {
+  color: #ffb79f;
+}
+.document article a {
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .document > .filaments {
+    top: 46px;
+    height: 160px;
+    opacity: 0.28;
+  }
+  .document main {
+    margin-top: 20px;
+  }
+  .document > header,
+  .document > footer {
+    font-size: 14px;
+    padding-block: 24px;
+  }
+}

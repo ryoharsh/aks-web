@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import Navbar from "../components/navbar";
-import Logo from "../components/logo";
-import { Reveal } from "../components/anim";
-import { PRIVACY_EMAIL, STUDIO_NAME } from "../lib/site";
+import DocumentShell from "../components/document-shell";
+import { PRIVACY_EMAIL } from "../lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Aks",
@@ -12,13 +10,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const container = "mx-auto w-full max-w-[1200px] px-5 md:px-8";
-
 function Mail() {
   return (
     <a
       href={`mailto:${PRIVACY_EMAIL}`}
-      className="font-medium break-all text-[#171717] underline underline-offset-4"
+      className="font-medium break-all text-[#faf9fb] underline underline-offset-4"
     >
       {PRIVACY_EMAIL}
     </a>
@@ -26,12 +22,12 @@ function Mail() {
 }
 
 function P({ children }: { children: ReactNode }) {
-  return <p className="mt-3 text-[15.5px] leading-[1.7] text-[#444443]">{children}</p>;
+  return <p className="mt-3 text-[15.5px] leading-[1.7] text-[#ccc9d3]">{children}</p>;
 }
 
 function List({ items }: { items: string[] }) {
   return (
-    <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15.5px] leading-[1.7] text-[#444443]">
+    <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15.5px] leading-[1.7] text-[#ccc9d3]">
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}
@@ -41,33 +37,28 @@ function List({ items }: { items: string[] }) {
 
 function Section({ n, title, children }: { n: string; title: string; children: ReactNode }) {
   return (
-    <Reveal>
-      <section className="border-t border-[#E8E8E5] py-8">
-        <h2 className="text-[19px] font-medium text-[#171717]">
-          <span className="mr-2 font-mono text-[13px] text-[#9a9a96]">{n}</span>
+      <section className="border-t border-white/15 py-8">
+        <h2>
+          <span className="mr-2 font-mono text-[13px] text-[#ffac94]">{n}</span>
           {title}
         </h2>
         {children}
       </section>
-    </Reveal>
   );
 }
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-[#FAFAF8] text-[#171717]">
-      <Navbar />
-      <main className={`${container} max-w-[720px] py-14 md:py-20`}>
-        <Reveal>
-          <h1 className="text-[34px] leading-[1.1] font-medium tracking-[-0.025em] md:text-[44px]">
+    <DocumentShell route="privacy">
+          <h1>
             Privacy Policy for Aks
           </h1>
-          <p className="mt-4 font-mono text-[13px] leading-relaxed text-[#6B6B6B]">
+          <p className="mt-4 font-mono text-[13px] leading-relaxed text-[#b8b6c0]">
             Effective Date: September 22, 2026
             <br />
             Last Updated: September 22, 2026
           </p>
-          <div className="mt-6 text-[16px] leading-[1.7] text-[#444443]">
+          <div className="mt-6 text-[16px] leading-[1.7] text-[#ccc9d3]">
             <p>
               Aks is a personal companion developed by Harsh Kumar Singh at Miyal.
             </p>
@@ -83,7 +74,6 @@ export default function PrivacyPage() {
               By using Aks, you agree to the practices described in this Privacy Policy.
             </p>
           </div>
-        </Reveal>
 
         <div className="mt-6">
           <Section n="1" title="Who Is Responsible for Your Data?">
@@ -381,7 +371,7 @@ export default function PrivacyPage() {
               See also:{" "}
               <a
                 href="/delete-account"
-                className="font-medium text-[#171717] underline underline-offset-4"
+                className="font-medium text-[#faf9fb] underline underline-offset-4"
               >
                 Delete your account
               </a>
@@ -512,10 +502,9 @@ export default function PrivacyPage() {
             </P>
           </Section>
 
-          <Reveal>
-            <section className="mt-4 rounded-[10px] border border-[#E8E8E5] bg-white p-5">
-              <h2 className="text-[16px] font-medium text-[#171717]">Aks in Short</h2>
-              <div className="mt-2 text-[14.5px] leading-[1.7] text-[#6B6B6B]">
+            <section className="mt-4 rounded-3xl border border-white/15 bg-white/5 p-6">
+              <h2>Aks in Short</h2>
+              <div className="mt-2 text-[14.5px] leading-[1.7] text-[#b8b6c0]">
                 <p>Aks is built around giving you control over what you share.</p>
                 <p className="mt-2">
                   You choose what you tell Aks, which services you connect, and which
@@ -527,15 +516,7 @@ export default function PrivacyPage() {
                 </p>
               </div>
             </section>
-          </Reveal>
         </div>
-      </main>
-      <footer className="border-t border-[#E8E8E5]">
-        <div className={`${container} flex flex-col gap-2 py-8 sm:flex-row sm:items-center sm:justify-between`}>
-          <Logo sub={false} />
-          <p className="text-[13px] text-[#9a9a96]">© 2026 {STUDIO_NAME}</p>
-        </div>
-      </footer>
-    </div>
+      </DocumentShell>
   );
 }

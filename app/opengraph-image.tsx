@@ -1,12 +1,10 @@
+export const dynamic = "force-static";
 import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/**
- * Static OG card — plain warm background, near-black type. No gradients,
- * no illustration. Generated once at build time.
- */
+
 export default function OgImage() {
   return new ImageResponse(
     (
@@ -17,7 +15,7 @@ export default function OgImage() {
           justifyContent: "center",
           width: "100%",
           height: "100%",
-          background: "#FAFAF8",
+          background: "linear-gradient(125deg, #060608, #27152f)",
           padding: "96px",
           fontFamily: "sans-serif",
         }}
@@ -38,15 +36,15 @@ export default function OgImage() {
               width: "56px",
               height: "56px",
               borderRadius: "14px",
-              background: "#171717",
-              color: "#FAFAF8",
+              background: "linear-gradient(125deg, #ffb079, #b49bff)",
+              color: "#060608",
               fontSize: "32px",
               fontWeight: 700,
             }}
           >
             A
           </div>
-          <div style={{ fontSize: "32px", fontWeight: 600, color: "#171717" }}>
+          <div style={{ fontSize: "32px", fontWeight: 600, color: "#faf9fb" }}>
             Aks
           </div>
         </div>
@@ -56,12 +54,12 @@ export default function OgImage() {
             lineHeight: 1.05,
             letterSpacing: "-0.03em",
             fontWeight: 600,
-            color: "#171717",
+            color: "#faf9fb",
           }}
         >
           Understand yourself.
         </div>
-        <div style={{ marginTop: "24px", fontSize: "30px", color: "#6B6B6B" }}>
+        <div style={{ marginTop: "24px", fontSize: "30px", color: "#b8b6c0" }}>
           A personal companion for what&apos;s on your mind.
         </div>
       </div>

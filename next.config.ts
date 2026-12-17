@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  ...(process.env.AKS_STATIC
+    ? { output: "export", distDir: "dist", images: { unoptimized: true } }
+    : {}),
+  devIndicators: false,
 };
 
 export default nextConfig;

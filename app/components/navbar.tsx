@@ -40,7 +40,7 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-2 md:flex">
           <a
-            href="#availability"
+            href="/#availability"
             className="rounded-full bg-[#171717] px-4 py-2 text-[14px] font-medium text-white shadow-[0_6px_16px_rgba(23,23,23,0.18)] transition-all duration-300 hover:-translate-y-px hover:bg-[#2b2b2b]"
           >
             Get Aks
@@ -73,7 +73,7 @@ export default function Navbar() {
             ))}
           </div>
           <a
-            href="#availability"
+            href="/#availability"
             onClick={() => setOpen(false)}
             className="mt-3 flex h-11 items-center justify-center rounded-[8px] bg-[#171717] text-[15px] font-medium text-white"
           >
